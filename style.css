@@ -1,0 +1,820 @@
+
+/* =========================================
+   1. VINTAGE MUSIC PLAYER THEME
+========================================= */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Georgia, "Times New Roman", serif;
+    background-color: #f3e8d0;
+    background-image:
+        radial-gradient(ellipse at top left, rgba(255,255,255,0.45), transparent 60%),
+        radial-gradient(ellipse at bottom right, rgba(139,107,69,0.15), transparent 60%);
+    color: #38271e;
+}
+
+button,
+input {
+    font-family: Georgia, "Times New Roman", serif;
+}
+
+button {
+    cursor: pointer;
+}
+
+/* =========================================
+   2. MAIN LAYOUT
+========================================= */
+
+.music-container {
+    display: flex;
+    min-height: 100vh;
+}
+
+/* =========================================
+   3. SIDEBAR
+========================================= */
+
+.sidebar {
+    width: 230px;
+    min-width: 230px;
+    background-color: #38271e;
+    padding: 30px 20px;
+    border-right: 3px solid #a88959;
+}
+
+.sidebar h2 {
+    color: #d9bd88;
+    font-size: 29px;
+    font-style: italic;
+    margin-bottom: 45px;
+    letter-spacing: 1px;
+}
+
+.sidebar nav {
+    display: flex;
+    flex-direction: column;
+    gap: 15px;
+}
+
+.sidebar nav a {
+    color: #d5c4a5;
+    text-decoration: none;
+    padding: 13px;
+    border-radius: 5px;
+    transition: 0.3s;
+    font-size: 16px;
+}
+
+.sidebar nav a:hover,
+.sidebar nav a.active {
+    background-color: #80603e;
+    color: #fff2d5;
+    padding-left: 20px;
+}
+
+/* =========================================
+   4. MAIN CONTENT
+========================================= */
+
+.main-content {
+    flex: 1;
+    min-width: 0;
+    padding: 40px;
+    padding-bottom: 170px;
+}
+
+.main-content header h1 {
+    font-size: 38px;
+    color: #4a3025;
+    margin-bottom: 12px;
+    font-style: italic;
+    letter-spacing: 1px;
+}
+
+.main-content header p {
+    color: #806b54;
+    font-size: 16px;
+    line-height: 1.6;
+}
+
+.music-section {
+    margin-top: 45px;
+}
+
+.music-section h2 {
+    font-size: 27px;
+    color: #4a3025;
+    margin-bottom: 25px;
+    font-style: italic;
+    border-bottom: 1px solid #b39365;
+    padding-bottom: 12px;
+}
+
+/* =========================================
+   5. SEARCH
+========================================= */
+
+.search-box {
+    display: flex;
+    gap: 10px;
+    margin-top: 25px;
+}
+
+.search-box input {
+    flex: 1;
+    min-width: 0;
+    padding: 12px;
+    border: 1px solid #ad9167;
+    border-radius: 5px;
+    background-color: #fff8e9;
+    color: #38271e;
+    font-size: 15px;
+}
+
+.search-box input:focus,
+.playlist-form input:focus {
+    outline: 2px solid #a88959;
+}
+
+.search-box button {
+    background-color: #80603e;
+    color: #fff2d5;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.search-box button:hover {
+    background-color: #38271e;
+}
+
+/* =========================================
+   6. CATEGORY BUTTONS
+========================================= */
+
+.category-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+    margin-top: 25px;
+    margin-bottom: 30px;
+}
+
+.category-btn {
+    background-color: #e3d1b0;
+    color: #4a3025;
+    border: 1px solid #a88959;
+    border-radius: 20px;
+    padding: 9px 18px;
+    transition: 0.3s;
+}
+
+.category-btn:hover,
+.category-btn.active {
+    background-color: #80603e;
+    color: #fff2d5;
+}
+
+/* =========================================
+   7. SONG LIBRARY / SONG CARDS
+========================================= */
+
+.song-list {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 25px;
+}
+
+.song-card {
+    position: relative;
+    background-color: #e8d8bb;
+    padding: 16px;
+    border: 1px solid #c7ad83;
+    border-radius: 8px;
+    transition: transform 0.3s ease, box-shadow 0.3s ease;
+    cursor: pointer;
+    box-shadow: 0 4px 10px rgba(70, 45, 25, 0.10);
+}
+
+.song-card:hover {
+    background-color: #ddc8a5;
+    transform: translateY(-6px);
+    box-shadow: 0 8px 18px rgba(56, 39, 30, 0.18);
+}
+
+.song-card img {
+    width: 100%;
+    aspect-ratio: 1 / 1;
+    object-fit: cover;
+    border-radius: 5px;
+    border: 3px solid #b39365;
+    margin-bottom: 14px;
+    transition: transform 0.3s ease;
+}
+
+.song-card:hover img {
+    transform: scale(1.04);
+}
+
+.song-card h3 {
+    font-size: 18px;
+    color: #38271e;
+    margin-bottom: 7px;
+}
+
+.song-card p {
+    color: #80603e;
+    font-size: 14px;
+    margin-bottom: 7px;
+}
+
+.song-card small {
+    color: #73502f;
+    font-style: italic;
+}
+
+/* =========================================
+   8. FAVORITE BUTTON
+========================================= */
+
+.favorite-btn {
+    background: transparent;
+    border: 1px solid #a88959;
+    border-radius: 50%;
+    padding: 8px;
+    margin-top: 12px;
+    cursor: pointer;
+    font-size: 17px;
+    transition: 0.3s;
+}
+
+.favorite-btn:hover {
+    background-color: #d9bd88;
+    transform: scale(1.1);
+}
+
+/* =========================================
+   9. SECTION HEADER AND CLEAR BUTTONS
+========================================= */
+
+.favorites-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 15px;
+    margin: 25px 0;
+}
+
+.favorites-header h2 {
+    color: #38271e;
+    font-family: Georgia, serif;
+    margin-bottom: 0;
+}
+
+.header-buttons {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+}
+
+#clearFavoritesBtn,
+#clearRecentBtn {
+    background-color: #80603e;
+    color: #fff8e9;
+    border: none;
+    padding: 10px 18px;
+    border-radius: 6px;
+    transition: 0.3s;
+}
+
+#clearRecentBtn {
+    background-color: #a88959;
+}
+
+#clearFavoritesBtn:hover,
+#clearRecentBtn:hover {
+    background-color: #38271e;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   10. PLAYLIST CREATOR
+========================================= */
+
+.playlist-creator {
+    background-color: #e8d8bb;
+    border: 1px solid #c7ad83;
+    border-radius: 10px;
+    padding: 22px;
+    margin: 35px 0;
+    box-shadow: 0 4px 10px rgba(70, 45, 25, 0.08);
+}
+
+.playlist-creator h2 {
+    margin-bottom: 18px;
+}
+
+.playlist-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.playlist-form input {
+    flex: 1;
+    min-width: 180px;
+    padding: 12px;
+    border: 1px solid #ad9167;
+    border-radius: 5px;
+    background-color: #fff8e9;
+    color: #38271e;
+    font-size: 15px;
+}
+
+.playlist-form button {
+    background-color: #80603e;
+    color: #fff2d5;
+    border: none;
+    padding: 12px 20px;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.playlist-form button:hover {
+    background-color: #38271e;
+}
+
+/* Playlist display */
+
+#playlistList {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(180px, 1fr));
+    gap: 15px;
+    margin-top: 22px;
+}
+
+.playlist-card {
+    background-color: #f3e8d0;
+    border: 1px solid #b39365;
+    border-radius: 8px;
+    padding: 16px;
+    transition: 0.3s;
+}
+
+.playlist-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 5px 12px rgba(56, 39, 30, 0.12);
+}
+
+.playlist-card h3 {
+    color: #38271e;
+    margin-bottom: 8px;
+}
+
+.playlist-card p {
+    color: #80603e;
+    font-size: 13px;
+    margin-bottom: 12px;
+}
+
+.playlist-card button {
+    border: none;
+    border-radius: 5px;
+    padding: 8px 12px;
+    margin: 3px;
+    background-color: #80603e;
+    color: #fff2d5;
+    transition: 0.3s;
+}
+
+.playlist-card button:hover {
+    background-color: #38271e;
+}
+
+/* =========================================
+   11. PLAYLIST SONG ACTIONS
+========================================= */
+
+.playlist-song-actions {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    margin-top: 12px;
+}
+
+.playlist-song-actions button {
+    background-color: #80603e;
+    color: #fff2d5;
+    border: none;
+    border-radius: 5px;
+    padding: 8px 12px;
+    font-size: 13px;
+}
+
+.playlist-song-actions button:hover {
+    background-color: #38271e;
+}
+
+/* =========================================
+   12. EMPTY MESSAGES
+========================================= */
+
+.empty-message {
+    text-align: center;
+    padding: 50px 20px;
+    color: #80603e;
+    font-family: Georgia, serif;
+    width: 100%;
+    grid-column: 1 / -1;
+}
+
+.empty-message h3 {
+    font-size: 24px;
+    margin-bottom: 12px;
+}
+
+.empty-message p {
+    font-size: 15px;
+    color: #80603e;
+}
+
+/* =========================================
+   13. BOTTOM MUSIC PLAYER
+========================================= */
+
+.player {
+    position: fixed;
+    bottom: 0;
+    left: 230px;
+    right: 0;
+    min-height: 125px;
+    background-color: #38271e;
+    color: #f3e8d0;
+    border-top: 3px solid #a88959;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 18px 25px;
+    gap: 20px;
+    z-index: 1000;
+}
+
+.player .song-info {
+    flex: 1;
+    min-width: 120px;
+}
+
+.player .song-info h3 {
+    color: #e3c894;
+    font-size: 17px;
+    margin-bottom: 6px;
+}
+
+.player .song-info p {
+    color: #c5ae8c;
+    font-size: 13px;
+}
+
+.player .controls {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 18px;
+}
+
+.player button {
+    background: none;
+    border: none;
+    color: #e3c894;
+    font-size: 22px;
+    transition: 0.3s;
+}
+
+.player button:hover {
+    color: #fff2d5;
+    transform: scale(1.15);
+}
+
+/* =========================================
+   14. PROGRESS BAR AND VOLUME
+========================================= */
+
+.progress-container {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 9px;
+    flex: 1.3;
+    min-width: 150px;
+    color: #e3c894;
+    font-size: 12px;
+}
+
+#progressBar {
+    flex: 1;
+    min-width: 60px;
+    cursor: pointer;
+    accent-color: #d2b48c;
+}
+
+#volumeControl {
+    width: 90px;
+    accent-color: #d2b48c;
+    cursor: pointer;
+}
+
+/* =========================================
+   15. VINYL RECORD
+========================================= */
+
+.vinyl-record {
+    width: 65px;
+    height: 65px;
+    min-width: 65px;
+    border-radius: 50%;
+    background:
+        repeating-radial-gradient(
+            circle,
+            #17120f 0px,
+            #17120f 2px,
+            #403027 3px,
+            #17120f 4px
+        );
+    border: 3px solid #b39365;
+    position: relative;
+    animation: spin 4s linear infinite;
+    animation-play-state: paused;
+}
+
+.vinyl-center {
+    width: 20px;
+    height: 20px;
+    background-color: #c49a57;
+    border: 3px solid #f0d9a9;
+    border-radius: 50%;
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+}
+
+@keyframes spin {
+    from {
+        transform: rotate(0deg);
+    }
+    to {
+        transform: rotate(360deg);
+    }
+}
+
+.vinyl-record.playing {
+    animation-play-state: running;
+}
+
+/* =========================================
+   16. NOTIFICATION MESSAGES
+========================================= */
+
+.toast-message {
+    position: fixed;
+    top: 20px;
+    right: 20px;
+    background-color: #38271e;
+    color: #fff2d5;
+    border: 1px solid #a88959;
+    padding: 14px 22px;
+    border-radius: 7px;
+    box-shadow: 0 5px 15px rgba(0,0,0,0.15);
+    z-index: 2000;
+    animation: toastAppear 0.3s ease;
+}
+
+@keyframes toastAppear {
+    from {
+        opacity: 0;
+        transform: translateY(-10px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+/* =========================================
+   17. RESPONSIVE DESIGN - TABLETS
+========================================= */
+
+@media (max-width: 850px) {
+
+    .sidebar {
+        width: 180px;
+        min-width: 180px;
+    }
+
+    .player {
+        left: 180px;
+        flex-wrap: wrap;
+        min-height: 145px;
+    }
+
+    .progress-container {
+        flex-basis: 100%;
+        order: 3;
+    }
+
+    .main-content {
+        padding: 25px;
+        padding-bottom: 180px;
+    }
+}
+
+/* =========================================
+   18. RESPONSIVE DESIGN - MOBILE
+========================================= */
+
+@media (max-width: 600px) {
+
+    .music-container {
+        flex-direction: column;
+    }
+
+    .sidebar {
+        width: 100%;
+        min-width: 0;
+        padding: 15px;
+    }
+
+    .sidebar h2 {
+        margin-bottom: 15px;
+    }
+
+    .sidebar nav {
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 5px;
+    }
+
+    .sidebar nav a {
+        padding: 8px;
+        font-size: 13px;
+    }
+
+    .main-content {
+        padding: 20px;
+        padding-bottom: 220px;
+    }
+
+    .main-content header h1 {
+        font-size: 29px;
+    }
+
+    .search-box {
+        flex-wrap: wrap;
+    }
+
+    .search-box button {
+        padding: 12px 15px;
+    }
+
+    .favorites-header {
+        align-items: flex-start;
+        flex-direction: column;
+    }
+
+    .player {
+        left: 0;
+        min-height: 170px;
+        padding: 12px;
+        flex-wrap: wrap;
+        gap: 10px;
+    }
+
+    .player .song-info {
+        flex-basis: 100%;
+        text-align: center;
+    }
+
+    .player .controls {
+        flex: 1;
+    }
+
+    .progress-container {
+        flex-basis: 100%;
+        order: 3;
+    }
+
+    #volumeControl {
+        width: 65px;
+    }
+
+    .playlist-form {
+        flex-direction: column;
+    }
+
+    .playlist-form input,
+    .playlist-form button {
+        width: 100%;
+    }
+}
+/* =========================================
+   SHUFFLE AND REPEAT BUTTONS
+========================================= */
+
+#shuffleBtn,
+#repeatBtn {
+    background-color: #80603e;
+    color: #f3e8d0;
+    border: 1px solid #a88959;
+    border-radius: 50%;
+    width: 38px;
+    height: 38px;
+    font-size: 17px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    transition: 0.3s ease;
+}
+
+#shuffleBtn:hover,
+#repeatBtn:hover {
+    background-color: #a88959;
+    color: #fff2d5;
+    transform: scale(1.12);
+}
+
+/* Active shuffle button */
+#shuffleBtn.active {
+    background-color: #d9bd88;
+    color: #38271e;
+}
+
+/* =========================================
+   CHOOSE PLAYLIST DROPDOWN
+========================================= */
+
+.playlist-song-actions {
+    display: flex;
+    flex-direction: column;
+    gap: 9px;
+    margin-top: 14px;
+}
+
+.playlist-select {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #a88959;
+    border-radius: 5px;
+    background-color: #fff8e9;
+    color: #38271e;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    cursor: pointer;
+}
+
+.playlist-select:focus {
+    outline: 2px solid #a88959;
+}
+
+.add-playlist-song-btn {
+    width: 100%;
+    padding: 10px;
+    background-color: #80603e;
+    color: #fff2d5;
+    border: none;
+    border-radius: 5px;
+    font-family: Georgia, serif;
+    font-size: 13px;
+    transition: 0.3s;
+}
+
+.add-playlist-song-btn:hover {
+    background-color: #38271e;
+    transform: translateY(-2px);
+}
+
+/* =========================================
+   REMOVE FROM PLAYLIST BUTTON
+========================================= */
+
+.remove-playlist-song-btn {
+    width: 100%;
+    margin-top: 12px;
+    padding: 9px;
+    background-color: #80603e;
+    color: #fff2d5;
+    border: none;
+    border-radius: 5px;
+    font-family: Georgia, serif;
+}
+
+.remove-playlist-song-btn:hover {
+    background-color: #38271e;
+}
